@@ -1,5 +1,14 @@
 # ObjectDetect AI — Setup Guide
 
+ObjectDetect AI is a high-performance web-based application built with Flask and YOLOv8 for real-time object detection. It features a modern interface, live webcam streaming, and detailed detection analytics.
+
+## Features
+- **Real-time Detection**: High-speed object detection from images and live webcam feeds.
+- **Adjustable Confidence**: Fine-tune detection accuracy with a dynamic threshold slider.
+- **Detailed Analytics**: View inference time and object counts for each detection.
+- **Modern UI**: Clean, dark-mode professional interface with responsive design.
+
+
 ## Project Structure
 
 ```
