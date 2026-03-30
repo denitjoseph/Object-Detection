@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ObjectDetect AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ── TOP NAV ─────────────────────────────────────────── -->
+<header class="topnav">
+  <div class="nav-left">
+    <span class="nav-dot"></span>
+    <span class="nav-title">ObjectDetect <span class="accent">AI</span></span>
+  </div>
+  <div class="nav-tags">
+    <span class="tag" id="model-tag">Model: YOLOv8n</span>
+    <span class="tag" id="fps-tag">FPS: —</span>
+    <span class="tag status-tag" id="status-tag">Ready</span>
+  </div>
+</header>
+
+<!-- ── MAIN LAYOUT ────────────────────────────────────── -->
+<main class="layout">
+
+  <!-- LEFT: Canvas + controls -->
+  <section class="panel-left">
+
+    <div class="canvas-wrap" id="canvas-wrap">
+      <!-- Drop zone / image preview -->
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" id="file-input" accept="image/*" hidden>
+        <div class="drop-inner" id="drop-inner">
+          <div class="drop-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <rect x="4" y="8" width="32" height="24" rx="3" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="14" cy="16" r="3" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M4 26l8-7 6 5 5-4 13 11" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="drop-title">Drop image here</p>
+          <p class="drop-sub">PNG · JPG · WEBP · up to 16 MB</p>
+          <button class="btn-ghost" onclick="document.getElementById('file-input').click()">Browse files</button>
+        </div>
+      </div>
+
+      <!-- Result image (hidden until detection) -->
+      <img id="result-img" src="" alt="Result" style="display:none">
+
+      <!-- Webcam stream -->
+      <img id="webcam-stream" src="" alt="Webcam" style="display:none">
+
+      <!-- Processing overlay -->
+      <div class="processing-overlay" id="processing-overlay" style="display:none">
+        <div class="spinner"></div>
+        <p>Running detection…</p>
+      </div>
+    </div>
+
+    <!-- Controls bar -->
+    <div class="controls-bar">
+      <div class="control-group">
+        <label class="ctrl-label">Confidence threshold</label>
+        <div class="slider-row">
+          <input type="range" min="10" max="95" value="50" id="conf-slider" class="slider">
+          <span class="slider-val" id="conf-val">50%</span>
+        </div>
+      </div>
+
+      <div class="control-btns">
+        <button class="btn-primary" id="upload-btn" onclick="document.getElementById('file-input').click()">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v8M4 4l3-3 3 3M2 11h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Upload Image
+        </button>
+        <button class="btn-secondary" id="webcam-btn">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1"/></svg>
+          Use Webcam
+        </button>
+        <button class="btn-secondary" id="clear-btn" style="display:none">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Clear
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT: Results sidebar -->
+  <aside class="panel-right">
+
+    <!-- Stats row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-count">—</div>
+        <div class="stat-label">objects</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-conf">—</div>
+        <div class="stat-label">avg conf</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-ms">—</div>
+        <div class="stat-label">ms</div>
+      </div>
+    </div>
+
+    <!-- Detected objects list -->
+    <div class="results-section">
+      <div class="results-header">
+        <span class="section-title">DETECTED OBJECTS</span>
+        <span class="badge" id="count-badge">0</span>
+      </div>
+      <div class="results-list" id="results-list">
+        <div class="empty-state">
+          <p>No detections yet.</p>
+          <p>Upload an image or start webcam.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Model info footer -->
+    <div class="model-info">
+      <div class="info-row">
+        <span class="info-label">Model</span>
+        <span class="info-val">YOLOv8n</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Backend</span>
+        <span class="info-val">Python · Flask</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Framework</span>
+        <span class="info-val">Ultralytics</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Classes</span>
+        <span class="info-val">80 (COCO)</span>
+      </div>
+    </div>
+
+  </aside>
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
